@@ -391,6 +391,53 @@ function endGame() {
   updateScoreboard();
 }
 
+function getState() {
+  return {
+    puzzleOrder: [...puzzleOrder],
+    currentPuzzleIndex,
+    score,
+    awaitingAnswer,
+    readyForNext,
+  };
+}
+
+function getElements() {
+  return {
+    titleEl,
+    scenarioEl,
+    choicesEl,
+    feedbackEl,
+    scoreEl,
+    progressEl,
+    startButton,
+    resetButton,
+    glossaryEl,
+  };
+}
+
+const gameAPI = {
+  puzzles,
+  glossaryDefinitions,
+  shuffle,
+  renderGlossary,
+  updateScoreboard,
+  resetState,
+  initializeGame,
+  loadNextPuzzle,
+  handleChoice,
+  endGame,
+  getState,
+  getElements,
+};
+
+if (typeof window !== "undefined") {
+  window.cognitiveBiasGame = gameAPI;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = gameAPI;
+}
+
 startButton.addEventListener("click", () => {
   if (puzzleOrder.length === 0) {
     initializeGame();

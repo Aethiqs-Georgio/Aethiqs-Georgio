@@ -1,0 +1,8 @@
+{
+  "name": "cognitive-bias-puzzle-lab",
+  "version": "1.0.0",
+  "description": "Interactive cognitive bias puzzle web app",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}
